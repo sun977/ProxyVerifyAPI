@@ -1,0 +1,14 @@
+公共模块
+
+使用中：
+basetools    常用的基础函数
+getconfig    给各个模块导入配置文件的配置
+mysql        重新封装了pymysql，使数据库操作更方便
+
+未使用：
+lxmsg        计划给蓝信发信息，写好后应该放在 module 目录下
+public_base  里面有日志功能，后续可以开发，暂时搁置了
+
+政哥有将它编译成二进制程序的尝试
+有使用flask写成app的尝试（在test.py中）
+------ 2022-12-04 by sunhaobo

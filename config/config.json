@@ -1,0 +1,27 @@
+{
+  "name": "config file",
+  "version": "1.0.0",
+  "modify": "2022.12.28",
+  "author": "sunhaobo",
+  "database": {
+    "godv": {
+      "hostname": "mysql11146w.zll.yun.qianxin-inc.cn",
+      "username": "godv",
+      "password": "7dde2636c4939967",
+      "database": "godv",
+      "port": 11146
+    }
+  },
+  "mail": {
+    "smtp_user": "g-sec-jowto@qianxin.com",
+    "smtp_pass": "ESs#84JP%af6ea",
+    "smtp_host": "mail.qianxin.com",
+    "smtp_port": 587
+  },
+  "api": {
+    "api_key": "apikey@admin123",
+    "host": "10.95.58.94",
+    "port": "8000",
+    "debug": "False"
+  }
+}

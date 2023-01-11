@@ -1,0 +1,256 @@
+全局拦截器 --- 用于api的验证
+
+json.load()：将一个存储在文件中的json对象（str）转化为相对应的python对象
+json.loads()：将一个json对象（str）转化为相对应的python对象
+json.dump()：将python的对象转化为对应的json对象（str), 并存放在文件中
+json.dumps()： 将python的对象转化为对应的json对象（str)
+
+接口
+http://127.0.0.1:8000/api/v1/proxy
+
+// 认证请求
+{
+    "head": {
+    "module": "mysql_server",
+    "function": "find_proxy_ip_data",
+    "apikey": "apikey@admin123"
+  },
+  "body": {}
+}
+// 成功响应
+{
+  "code": "200",
+  "data": "",
+  "msg": "Authentication successfully"
+}
+// 失败响应
+{
+  "code": "200",
+  "data": "",
+  "msg": "Authentication failed"
+}
+----------------------------------------------------------------
+
+// 查询请求
+{
+    "head": {
+    "module": "mysql_server",
+    "function": "find_proxy_ip_data",
+    "apikey": "apikey@admin123"
+  },
+  "body": {}
+}
+// 查询响应
+{
+  "body": {
+    "data": [
+      {
+        "create_time": "Wed, 21 Dec 2022 16:00:05 GMT",
+        "desctiption": "网络设备-谢林平",
+        "director": "王海军",
+        "ip": "10.43.22.161",
+        "update_time": "Wed, 21 Dec 2022 16:00:05 GMT",
+        "use_time": "长期使用"
+      }
+    ],
+    "msg": "sql exec successfully",
+    "state": 1
+  },
+  "head": {
+    "code": "200",
+    "func": "find_proxy_ip_data",
+    "route": "find"
+  }
+}
+// 单条查询请求
+{
+    "head": {
+    "module": "mysql_server",
+    "function": "select_proxy_ip_data",
+    "apikey": "apikey@admin123"
+  },
+  "body": {
+    "ip": "127.0.0.4"
+  }
+}
+//  单条查询响应-成功
+{
+  "body": {
+    "data": [
+      {
+        "create_time": "Thu, 22 Dec 2022 18:07:59 GMT",
+        "description": "测试",
+        "director": "sunhaobo",
+        "ip": "127.0.0.4",
+        "update_time": "Thu, 22 Dec 2022 18:07:59 GMT",
+        "use_time": "1年"
+      }
+    ],
+    "msg": "sql exec successfully",
+    "state": 1
+  },
+  "head": {
+    "code": "200",
+    "function": "select_proxy_ip_data",
+    "module": "mysql_server"
+  }
+}
+// 单条查询响应-失败
+{
+  "body": {
+    "data": [],
+    "msg": "no data found",
+    "state": 1
+  },
+  "head": {
+    "code": "200",
+    "function": "select_proxy_ip_data",
+    "module": "mysql_server"
+  }
+}
+
+------------------------------------------------
+// 插入请求
+{
+    "head": {
+    "module": "mysql_server",
+    "function": "insert_proxy_ip_data",
+    "apikey": "apikey@admin123"
+  },
+  "body": {
+      "ip": "127.0.0.3",
+      "description": "测试",
+      "director": "sunhaobo",
+      "use_time": "1年"
+  }
+}
+
+// 成功响应
+{
+  "body": {
+    "data": [
+      {
+        "create_time": "Thu, 22 Dec 2022 19:53:16 GMT",
+        "description": "测试",
+        "director": "sunhaobo",
+        "ip": "127.0.0.15",
+        "update_time": "Thu, 22 Dec 2022 19:53:16 GMT",
+        "use_time": "1年"
+      }
+    ],
+    "msg": "sql exec successfully",
+    "state": 1
+  },
+  "head": {
+    "code": "200",
+    "function": "insert_proxy_ip_data",
+    "module": "mysql_server"
+  }
+}
+
+// 报错响应
+{
+  "body": {
+    "data": [],
+    "msg": "(1062, \"Duplicate entry '127.0.0.13' for key 'proxy_ip_white.PRIMARY'\")",
+    "state": 0
+  },
+  "head": {
+    "code": "200",
+    "function": "insert_proxy_ip_data",
+    "module": "mysql_server"
+  }
+}
+----------------------------------------------------------------
+// 删除请求
+{
+    "head": {
+    "module": "mysql_server",
+    "function": "delete_proxy_ip_data",
+    "apikey": "apikey@admin123"
+  },
+  "body": {
+      "ip": "127.0.0.6",
+      "description": "测试",
+      "director": "sunhaobo",
+      "use_time": "1年"
+  }
+}
+
+// 成功响应
+{
+  "body": {
+    "data": [],
+    "msg": "delete data successfully",
+    "state": 1
+  },
+  "head": {
+    "code": "200",
+    "function": "delete_proxy_ip_data",
+    "module": "mysql_server"
+  }
+}
+
+// 失败响应
+{
+  "body": {
+    "data": [],
+    "msg": "data does not exist",
+    "state": 1
+  },
+  "head": {
+    "code": "200",
+    "function": "delete_proxy_ip_data",
+    "module": "mysql_server"
+  }
+}
+----------------------------------------------------------------
+// 更新请求
+{
+    "head": {
+    "module": "mysql_server",
+    "function": "update_proxy_ip_data",
+    "apikey": "apikey@admin123"
+  },
+  "body": {
+      "ip": "127.0.0.4",
+      "description": "测试",
+      "director": "sunhaobo",
+      "use_time": "1年"
+  }
+}
+// 成功响应
+{
+  "body": {
+    "data": [],
+    "msg": "update data successfully",
+    "state": 1
+  },
+  "head": {
+    "code": "200",
+    "function": "update_proxy_ip_data",
+    "module": "mysql_server"
+  }
+}
+// 失败响应
+{
+  "body": {
+    "data": [],
+    "msg": "data does not exist",
+    "state": 1
+  },
+  "head": {
+    "code": "200",
+    "function": "update_proxy_ip_data",
+    "module": "mysql_server"
+  }
+}
+
+----------------------------------------------------------------
+请求的http服务
+GET http://10.95.58.94
+// 响应
+{
+    "ip": "127.0.0.1"
+}
+

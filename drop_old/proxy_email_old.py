@@ -1,6 +1,5 @@
-from module.SendMail import sendmail
 from module.send_email import MAIL    # 引入封装好的邮件模块
-from verify_old import proxy_check
+from drop_old.verify_old import proxy_check
 from module.public.func_gaea import *
 
 if __name__ == '__main__':

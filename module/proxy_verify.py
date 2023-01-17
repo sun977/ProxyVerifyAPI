@@ -183,7 +183,7 @@ class ProxyVerify(object):
 
 if __name__ == '__main__':
     # res = ProxyVerify(ip='10.251.12.35', port='1080')
-    res = ProxyVerify(ip='127.0.0.1', port='1098')
+    res = ProxyVerify(ip='10.95.55.178', port='3128')
     print(res.verify)
 # [{'type': 'intranet', 'authentication': False, 'internet_ip': '', 'internet_addr': '', 'protocol': 'http/https'},
 # {'type': 'internet', 'authentication': False, 'internet_ip': '103.114.158.1', 'internet_addr': '香港 移动', 'protocol': 'http/https'}]

@@ -195,11 +195,9 @@ class MySQL:
 
 
 if __name__ == '__main__':
-    # sql = "select * from asset_ip limit 10"
-    # res = MySQL(sql=sql).exec()  # 可用 20221115
-    # print(res)
-    sql = "select count(*) from asset_ip where state=2 and source='scanner09v.sec.bjzt.360es.cn'"
-    res1 = MySQL(sql=sql).exec()['data'][0][0]
-    print(res1)
+    sql = "select * from asset_ip limit 10"
+    res = MySQL(sql=sql).exec()  # 可用 20221115
+    print(res)
+
 
 

@@ -15,7 +15,7 @@ class MYSQLSERVER(object):
     # 查询数据
     def find_proxy_ip_data(self):
         sql = (
-            "select * from proxy_ip_white order by update_time DESC"
+            "select * from proxy_ip_white order by update_time DESC"  # 【改成updateTime】
         )
         try:
             data = MySQL(sql=sql).exec()

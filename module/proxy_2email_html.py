@@ -23,7 +23,7 @@ class Proxy2EmailHtml:
 
     # 获得今天的代理函数 -- 包括加白和不加白的
     def get_TodayProxies(self):
-        sql = "select * from proxy_ip where update_time > '%s'" % self.today
+        sql = "select * from proxy_ip where update_time > '%s'" % self.today  # 【改成updateTime】
         proxies = MySQL(sql=sql).exec()['data']
         return proxies
 

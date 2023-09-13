@@ -38,7 +38,7 @@ class Proxy2EmailHtml:
 
         if data:  # 如果有数据
             for proxy in data:  # 每取出一条数据
-                proxy_update_time = proxy.get('update_time')  # 更新时间取出来 暂时没用
+                proxy_update_time = proxy.get('update_time')  # 更新时间取出来 暂时没用  # 【改成updateTime】
                 ip = proxy.get('ip')
                 port = proxy.get('port')
                 protocol = proxy.get('protocol')

@@ -11,7 +11,7 @@ class Proxy2Email:
 
     # @property   # 获得今天的代理函数
     def proxies(self):
-        sql = "select * from proxy_ip where update_time > '%s'" % self.today
+        sql = "select * from proxy_ip where update_time > '%s'" % self.today  # 【改成updateTime】
         proxies = MySQL(sql=sql).exec()['data']
         return proxies
 

@@ -75,7 +75,7 @@ class ProxyUpdate:
                     white = WhiteIPQuery(ip=ip).identifyWhite()  # 在这里判断IP是在加白表里面已经加白，并补充上 white 字段（true/false）然后一并插入 proxy_ip 表
                     sql = (
                             "insert into proxy_ip(ip, port, protocol, type, service, product, authentication, "
-                            "internet_ip, internet_addr, white, update_time) "
+                            "internet_ip, internet_addr, white, update_time) "   
                             "values ('%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', now()) "
                             "on duplicate key update "
                             "service='%s', product='%s', authentication='%s', internet_ip='%s', internet_addr='%s', "
@@ -83,7 +83,7 @@ class ProxyUpdate:
                             % (ip, port, protocol, type, service, product, authentication, internet_ip, internet_addr,
                                white,
                                service, product, authentication, internet_ip, internet_addr, white)
-                    )
+                    ) # 【改成updateTime】
                     MySQL(sql=sql).exec()  # 执行sql语句
                     print({'timestamp': timestamp, **item, **proxy, 'white': white})  #
 
